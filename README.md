@@ -7,6 +7,12 @@
 <p align="center">A short-term memory test: watch digits appear one at a time, then type them back. This is the public website for the iOS app Digit Span.</p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/id6826156702">
+    <img src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" height="44">
+  </a>
+</p>
+
+<p align="center">
   <a href="https://fukuidinotech.github.io/digitspan-lp/">https://fukuidinotech.github.io/digitspan-lp/</a>
 </p>
 
