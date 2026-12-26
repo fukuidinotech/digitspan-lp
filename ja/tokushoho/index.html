@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特定商取引法に基づく表記 | 数字記憶テスト</title>
+<!--chrome:alt-->
+<script>
+(function () {
+  var KEY = "digitspan-lp-theme", root = document.documentElement;
+  function saved() {
+    try { var v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : "auto"; } catch (e) { return "auto"; }
+  }
+  function apply(v) {
+    if (v === "auto") { root.removeAttribute("data-scheme"); } else { root.setAttribute("data-scheme", v); }
+    var radio = document.getElementById("theme-" + v);
+    if (radio) { radio.checked = true; }
+  }
+  apply(saved());
+  document.addEventListener("DOMContentLoaded", function () {
+    apply(saved());
+    var radios = document.querySelectorAll('input[name="theme"]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].addEventListener("change", function (event) {
+        var v = event.target.value === "light" || event.target.value === "dark" ? event.target.value : "auto";
+        apply(v);
+        try { if (v === "auto") { localStorage.removeItem(KEY); } else { localStorage.setItem(KEY, v); } } catch (e) {}
+      });
+    }
+  });
+  // 「戻る」で前のページがそのまま出たとき（bfcache）も、いまの選択に合わせ直す
+  window.addEventListener("pageshow", function () { apply(saved()); });
+})();
+</script>
+<link rel="canonical" href="https://fukuidinotech.github.io/digitspan-lp/ja/tokushoho/">
+<link rel="alternate" hreflang="ja" href="https://fukuidinotech.github.io/digitspan-lp/ja/tokushoho/">
+<link rel="stylesheet" href="../../legal.css?v=cc1f6159">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="../../favicon.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:url" content="https://fukuidinotech.github.io/digitspan-lp/ja/tokushoho/">
+<meta property="og:site_name" content="数字記憶テスト">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<!--/chrome:alt-->
+</head>
+<body>
+<!--chrome:nav-->
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../../favicon.png" alt="" width="28" height="28">数字記憶テスト</a>
+  <div class="display-controls">
+    <nav class="langs" aria-label="言語を選ぶ">
+      <details class="langpick">
+        <summary>日本語</summary>
+        <ul>
+          <li><a lang="en" hreflang="en" href="../../index.html">English</a></li>
+          <li><a lang="ja" hreflang="ja" href="index.html" aria-current="true">日本語</a></li>
+          <li><a lang="de" hreflang="de" href="../../de/index.html">Deutsch</a></li>
+          <li><a lang="fr" hreflang="fr" href="../../fr/index.html">Français</a></li>
+          <li><a lang="es" hreflang="es" href="../../es/index.html">Español</a></li>
+          <li><a lang="it" hreflang="it" href="../../it/index.html">Italiano</a></li>
+          <li><a lang="pt-BR" hreflang="pt-BR" href="../../pt-BR/index.html">Português (Brasil)</a></li>
+          <li><a lang="nl" hreflang="nl" href="../../nl/index.html">Nederlands</a></li>
+          <li><a lang="pl" hreflang="pl" href="../../pl/index.html">Polski</a></li>
+          <li><a lang="ru" hreflang="ru" href="../../ru/index.html">Русский</a></li>
+          <li><a lang="ar" hreflang="ar" href="../../ar/index.html">العربية</a></li>
+          <li><a lang="he" hreflang="he" href="../../he/index.html">עברית</a></li>
+          <li><a lang="ko" hreflang="ko" href="../../ko/index.html">한국어</a></li>
+          <li><a lang="vi" hreflang="vi" href="../../vi/index.html">Tiếng Việt</a></li>
+          <li><a lang="zh-Hans" hreflang="zh-Hans" href="../../zh-Hans/index.html">简体中文</a></li>
+          <li><a lang="zh-Hant" hreflang="zh-Hant" href="../../zh-Hant/index.html">繁體中文</a></li>
+        </ul>
+      </details>
+    </nav>
+    <fieldset class="themes">
+      <legend class="visually-hidden">表示の色</legend>
+      <input class="visually-hidden" type="radio" name="theme" id="theme-auto" value="auto" autocomplete="off" checked>
+      <label for="theme-auto">自動</label>
+      <input class="visually-hidden" type="radio" name="theme" id="theme-light" value="light" autocomplete="off">
+      <label for="theme-light">ライト</label>
+      <input class="visually-hidden" type="radio" name="theme" id="theme-dark" value="dark" autocomplete="off">
+      <label for="theme-dark">ダーク</label>
+    </fieldset>
+  </div>
+  <nav class="pages">
+    <a href="../index.html">トップ</a>
+    <a href="../guide/index.html">使い方</a>
+    <a href="../privacy/index.html">プライバシーポリシー</a>
+    <a href="../terms/index.html">利用規約</a>
+  </nav>
+</header>
+<!--/chrome:nav-->
+<main>
+  <header>
+    <p class="app-name">数字記憶テスト / DIGIT SPAN</p>
+    <h1>特定商取引法に基づく表記</h1>
+    <p class="updated" data-updated="2026-12-26">最終更新日: 2026年12月26日</p>
+  </header>
+
+  <p>iOSアプリ「数字記憶テスト」で販売する自動更新サブスクリプションについて、特定商取引法に基づき表示します。アプリのダウンロードと基本の機能は無料です。</p>
+
+  <h2>販売事業者</h2>
+  <p>Toru Fukui（個人）</p>
+
+  <h2>運営責任者</h2>
+  <p>Toru Fukui</p>
+
+  <h2>氏名（戸籍上の表記）・住所・電話番号</h2>
+  <p>ご請求をいただければ、遅滞なく電子メールでお知らせします。<a href="mailto:fukuidinotech@gmail.com">fukuidinotech@gmail.com</a> までご連絡ください。</p>
+
+  <h2>お問い合わせ</h2>
+  <p><a href="mailto:fukuidinotech@gmail.com">fukuidinotech@gmail.com</a></p>
+
+  <h2>販売するもの</h2>
+  <p>iOSアプリ「数字記憶テスト」内の自動更新サブスクリプション「プレミアム」。購読中は、アプリ内の広告（バナー広告・全画面広告）を表示しません。</p>
+
+  <h2>販売価格</h2>
+  <p>1か月プラン: 200円（税込）／1か月ごと<br>1年プラン: 1,920円（税込）／1年ごと<br>日本の App Store での価格です。お申し込みの前に、アプリの購入画面と App Store の確認画面にも表示します。</p>
+
+  <h2>価格のほかに必要な料金</h2>
+  <p>アプリのダウンロードと利用にかかる通信料は、お客様のご負担です。</p>
+
+  <h2>お支払いの方法</h2>
+  <p>Apple アカウントに登録されているお支払い方法（App Store の決済）</p>
+
+  <h2>お支払いの時期</h2>
+  <p>購入の確定時に請求されます。更新分は、現在の期間が終わる前の24時間以内に請求されます。</p>
+
+  <h2>提供の時期</h2>
+  <p>購入の手続きが終わると、すぐにご利用いただけます。</p>
+
+  <h2>契約の期間と自動更新</h2>
+  <p>契約の期間に定めはありません。現在の期間が終わる24時間前までに解約しない限り、同じ期間・料金で自動的に更新されます。最低利用期間はありません。</p>
+
+  <h2>解約の方法</h2>
+  <p>アプリの「設定 › プレミアム」の「サブスクリプションを管理」、または iPhone の「設定」›［ユーザ名］›「サブスクリプション」から、いつでも解約できます。アプリを削除しただけでは解約されません。解約の手数料はかかりません。解約後も、支払い済みの期間の終わりまでご利用いただけます。</p>
+
+  <h2>返品・返金</h2>
+  <p>デジタルサービスのため、購入後のお客様のご都合による返品・返金はお受けしていません。期間の途中で解約しても、日割りの返金はありません。返金の申請は Apple が受け付け、Apple の規定に従って判断します（<a href="https://support.apple.com/ja-jp/118223">Apple の返金の申請方法</a>）。</p>
+
+  <h2>動作環境</h2>
+  <p>iOS 17.0 以降の iPhone</p>
+
+  <p>あわせて<a href="../terms/index.html">利用規約</a>と<a href="../privacy/index.html">プライバシーポリシー</a>もご確認ください。</p>
+
+</main>
+<!--chrome:foot-->
+<footer>
+  <p><a href="../index.html">数字記憶テスト</a> — 何桁まで覚えられるかを測る短期記憶テスト（iOS）</p>
+  <p><a href="../guide/index.html">使い方</a> / <a href="../privacy/index.html">プライバシーポリシー</a> / <a href="../terms/index.html">利用規約</a></p>
+  <p>&copy; 2026 Toru Fukui</p>
+</footer>
+<!--/chrome:foot-->
+</body>
+</html>

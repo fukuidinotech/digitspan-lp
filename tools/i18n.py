@@ -32,6 +32,9 @@ BASE = "https://fukuidinotech.github.io/digitspan-lp/"
 # 2026-10-23 に en を直下へ移してからは英語版）
 PAGES = {"index": "", "guide": "guide", "privacy": "privacy", "terms": "terms"}
 NAV = ["guide", "privacy", "terms"]
+# 日本語だけのページ（特定商取引法に基づく表記・2026-12-26〜）。日本の法律の表示なので、ほかの言語版は作らない。
+# ほかの言語への切替は、その言語のトップへ送る
+JA_ONLY = {"tokushoho": "tokushoho"}
 CONTACT = "fukuidinotech@gmail.com"
 
 # **en は repo 直下（既定の言語）。ほかの言語は同名のサブディレクトリ**（2026-10-23〜。それまでは ja が直下で en は `en/`）。
@@ -48,7 +51,7 @@ LANGS = {
     "ja": {
         "dir": "ja", "locale": "ja_JP", "native": "日本語", "pick": "言語を選ぶ",
         "app": "数字記憶テスト", "tagline": "何桁まで覚えられるかを測る短期記憶テスト（iOS）",
-        "home": "トップ", "guide": "使い方", "privacy": "プライバシーポリシー", "terms": "利用規約",
+        "home": "トップ", "guide": "使い方", "privacy": "プライバシーポリシー", "terms": "利用規約", "tokushoho": "特定商取引法に基づく表記",
         "contact": "お問い合わせ",
         "theme": "表示の色", "theme_auto": "自動", "theme_light": "ライト", "theme_dark": "ダーク",
         "updated": "最終更新日", "date": "{y}年{m}月{d}日",
@@ -129,9 +132,18 @@ MONTHS = {
 }
 
 
+def pages_for(lang: str) -> list[str]:
+    return list(PAGES) + (list(JA_ONLY) if lang == "ja" else [])
+
+
+def langs_for(page: str) -> list[str]:
+    """そのページがある言語"""
+    return ["ja"] if page in JA_ONLY else list(LANGS)
+
+
 def page_dir(lang: str, page: str) -> str:
     """repo 直下からのディレクトリ（'' / 'privacy' / 'en' / 'en/privacy'）"""
-    return "/".join(p for p in (LANGS[lang]["dir"], PAGES[page]) if p)
+    return "/".join(p for p in (LANGS[lang]["dir"], {**PAGES, **JA_ONLY}[page]) if p)
 
 
 def url_for(lang: str, page: str) -> str:
@@ -210,10 +222,11 @@ THEME_SCRIPT = """<script>
 
 def block_alt(lang: str, page: str) -> str:
     lines = [THEME_SCRIPT, f'<link rel="canonical" href="{url_for(lang, page)}">']
-    for other in LANGS:
+    for other in langs_for(page):
         lines.append(f'<link rel="alternate" hreflang="{other}" href="{url_for(other, page)}">')
     # 一致する言語が無い人には英語を出す
-    lines.append(f'<link rel="alternate" hreflang="x-default" href="{url_for("en", page)}">')
+    if page not in JA_ONLY:
+        lines.append(f'<link rel="alternate" hreflang="x-default" href="{url_for("en", page)}">')
     css = "site.css" if page == "index" else "legal.css"
     lines.append(f'<link rel="stylesheet" href="{asset(lang, page, css)}?v={css_version(css)}">')
     lines.append(f'<link rel="icon" href="{asset(lang, page, "favicon.ico")}" sizes="16x16 32x32 48x48">')
@@ -223,7 +236,7 @@ def block_alt(lang: str, page: str) -> str:
     lines.append(f'<meta property="og:url" content="{url_for(lang, page)}">')
     lines.append(f'<meta property="og:site_name" content="{LANGS[lang]["app"]}">')
     lines.append(f'<meta property="og:locale" content="{LANGS[lang]["locale"]}">')
-    for other in LANGS:
+    for other in langs_for(page):
         if other != lang:
             lines.append(f'<meta property="og:locale:alternate" content="{LANGS[other]["locale"]}">')
     lines.append('<meta name="twitter:card" content="summary">')
@@ -249,7 +262,7 @@ def block_nav(lang: str, page: str) -> str:
     for other, ocfg in LANGS.items():
         cur = ' aria-current="true"' if other == lang else ""
         out.append(f'          <li><a lang="{other}" hreflang="{other}" '
-                   f'href="{rel(lang, page, other, page)}"{cur}>{ocfg["native"]}</a></li>')
+                   f'href="{rel(lang, page, other, page if other in langs_for(page) else "index")}"{cur}>{ocfg["native"]}</a></li>')
     out += ['        </ul>', '      </details>', '    </nav>']
     out.append('    <fieldset class="themes">')
     out.append(f'      <legend class="visually-hidden">{cfg["theme"]}</legend>')
@@ -273,9 +286,10 @@ def block_nav(lang: str, page: str) -> str:
 
 def block_foot(lang: str, page: str) -> str:
     cfg = LANGS[lang]
+    pages = NAV + (list(JA_ONLY) if lang == "ja" else [])
     out = ['<footer>']
     if page == "index":
-        links = [f'<a href="{rel(lang, page, lang, p)}">{cfg[p]}</a>' for p in NAV]
+        links = [f'<a href="{rel(lang, page, lang, p)}">{cfg[p]}</a>' for p in pages]
         links.append(f'<a href="mailto:{CONTACT}">{cfg["contact"]}</a>')
         out.append('  <p>')
         out += [f'    {a}' for a in links]
@@ -283,7 +297,7 @@ def block_foot(lang: str, page: str) -> str:
         out.append(f'  <p>{cfg["app"]} — {cfg["tagline"]}</p>')
     else:
         out.append(f'  <p><a href="{rel(lang, page, lang, "index")}">{cfg["app"]}</a> — {cfg["tagline"]}</p>')
-        others = " / ".join(f'<a href="{rel(lang, page, lang, p)}">{cfg[p]}</a>' for p in NAV if p != page)
+        others = " / ".join(f'<a href="{rel(lang, page, lang, p)}">{cfg[p]}</a>' for p in pages if p != page)
         out.append(f'  <p>{others}</p>')
     out.append('  <p>&copy; 2026 Toru Fukui</p>')
     out.append('</footer>')
@@ -336,7 +350,7 @@ def sitemap() -> str:
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for lang in LANGS:
-        for page in PAGES:
+        for page in pages_for(lang):
             out.append(f"  <url><loc>{url_for(lang, page)}</loc></url>")
     out.append("</urlset>")
     return "\n".join(out) + "\n"
@@ -346,7 +360,7 @@ def main() -> int:
     check = "--check" in sys.argv
     stale, missing = [], []
     for lang in LANGS:
-        for page in PAGES:
+        for page in pages_for(lang):
             d = page_dir(lang, page)
             path = ROOT / d / "index.html" if d else ROOT / "index.html"
             if not path.exists():
